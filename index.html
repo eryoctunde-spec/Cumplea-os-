@@ -21,6 +21,148 @@
       overflow-x: hidden;
     }
 
+    /* Animación de entrada con pastel: se apaga y desaparece sola */
+    .cake-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 209, 102, 0.16), transparent 55%),
+        linear-gradient(160deg, #1c1622 0%, #111015 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 24px;
+      text-align: center;
+      pointer-events: none;
+      animation: cakeAutoFade 0.65s ease 2.4s forwards;
+    }
+    .cake-intro.gone {
+      display: none !important;
+    }
+    @keyframes cakeAutoFade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.06); }
+    }
+
+    .cake-stage {
+      position: relative;
+      width: 220px;
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: cakePop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes cakePop {
+      from { opacity: 0; transform: translateY(34px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .candles {
+      position: absolute;
+      bottom: 112px;
+      display: flex;
+      gap: 26px;
+      z-index: 3;
+    }
+    .candle {
+      position: relative;
+      width: 12px;
+      height: 44px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffd166,
+        #ffd166 6px,
+        #ff6b8b 6px,
+        #ff6b8b 12px
+      );
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff7d6 15%, #ffd166 55%, #ff6b8b 100%);
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.9);
+      transform-origin: bottom center;
+      animation: flicker 0.45s infinite alternate ease-in-out;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .cake-intro.blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.12, 0.94) rotate(4deg); }
+    }
+
+    .cake-body {
+      position: relative;
+      width: 186px;
+      height: 112px;
+      border-radius: 18px 18px 12px 12px;
+      background: linear-gradient(180deg, #ff8fa8 0%, #e05a8d 100%);
+      border: 3px solid #191516;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: #fff8eb;
+      border-bottom: 3px solid #191516;
+      border-radius: 15px 15px 20px 20px;
+    }
+    .icing::after {
+      content: "●  ●  ●  ●  ●";
+      position: absolute;
+      bottom: -11px;
+      left: 0;
+      right: 0;
+      color: #fff8eb;
+      font-size: 1.15rem;
+      letter-spacing: 10px;
+      text-shadow: 0 2px 0 #191516;
+    }
+    .cake-cat {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.85rem;
+      user-select: none;
+    }
+    .plate {
+      position: absolute;
+      bottom: -10px;
+      width: 216px;
+      height: 16px;
+      border-radius: 999px;
+      background: #f4efe6;
+      border: 3px solid #191516;
+    }
+
+    .intro-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: #ffe8a3;
+    }
+    .intro-sub {
+      color: #d6cfc4;
+      font-size: 0.98rem;
+    }
+
     .confetti {
       position: fixed;
       inset: 0;
@@ -254,60 +396,24 @@
 
     .moments-intro {
       text-align: center;
-      padding-block: clamp(24px, 4vw, 38px);
+      padding-block: clamp(28px, 4.5vw, 44px);
     }
     .moments-intro h2 {
       font-size: clamp(1.6rem, 3.4vw, 2.25rem);
       color: #ffd166;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .moments-intro p {
       color: #e3ddd4;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
+      margin-bottom: 18px;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 28px;
-    }
-    .polaroid {
-      position: relative;
-      background: #f4efe6;
-      color: #1c191e;
-      padding: 12px 12px 16px;
-      border-radius: 10px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
-      cursor: zoom-in;
-      transition: transform 0.2s ease;
-    }
-    .polaroid::before {
-      content: "🐾";
-      position: absolute;
-      top: -11px;
-      right: 12px;
-      background: #ffd166;
-      border: 2px solid #191516;
-      border-radius: 999px;
-      padding: 2px 7px;
-      font-size: 0.82rem;
-    }
-    .polaroid:nth-child(odd) { transform: rotate(-1deg); }
-    .polaroid:nth-child(even) { transform: rotate(1deg); }
-    .polaroid:hover { transform: rotate(0deg) translateY(-5px); }
-    .polaroid img {
-      width: 100%;
-      height: 245px;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-      background: #2b262f;
-    }
-    .polaroid strong {
-      display: block;
-      margin-top: 12px;
-      font-size: 1rem;
-      text-align: center;
+    .closing-text {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #d8d1c7;
+      font-size: 1.06rem;
+      line-height: 1.92;
     }
 
     .lightbox {
@@ -345,11 +451,28 @@
     }
     @media (max-width: 640px) {
       .page-wrap { gap: 42px; padding: 30px 14px 90px; }
-      .polaroid { transform: none !important; }
     }
   </style>
 </head>
 <body>
+  <!-- Pantalla inicial con pastel: se apaga y se desmonta sola -->
+  <div class="cake-intro" id="cakeIntro" aria-hidden="true">
+    <div class="cake-stage">
+      <div class="candles">
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+      </div>
+      <div class="cake-body">
+        <div class="icing"></div>
+        <div class="cake-cat">🐱</div>
+      </div>
+      <div class="plate"></div>
+    </div>
+    <h2 class="intro-title">¡Feliz cumple, Alicita!</h2>
+    <p class="intro-sub">Pidiendo un deseo…</p>
+  </div>
+
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -444,15 +567,15 @@
       <div class="chips">
         <div class="chip">
           <b>Sons of the Forest</b>
-          <span>Cortar árboles, armar bases a las apuradas, perdernos en el bosque y correr cuando cae la noche.</span>
+          <span>todo el tiempo que pasamos ahí, me encanta explorar cuevas</span>
         </div>
         <div class="chip">
           <b>Roblox</b>
-          <span>Mapas random, avatares, bugs graciosos y tardes enteras riéndonos por nada.</span>
+          <span>duelos... Y otros juegos que jugamos me encanta cuando los juegos contigo</span>
         </div>
         <div class="chip">
           <b>Hollow Knight</b>
-          <span>Insistir hasta tumbar al jefe, perder geos sin querer y disfrutar ese mundo oscuro que engancha.</span>
+          <span>uno de mis juegos favoritos, me encantó que lo probaras 💞</span>
         </div>
       </div>
     </section>
@@ -464,7 +587,7 @@
         <span class="sticker s1">🪓</span>
         <span class="sticker s2">🐱</span>
         <h2>Sons of the Forest</h2>
-        <p>Mejor trío gg en cueva: antorchas, hacha en mano y correr cuando se pone denso.</p>
+        <p>cuando jugábamos todos</p>
         <div class="game-photo">
           <img class="zoomable" src="IMG_20261226_133243.jpg" alt="Sons of the Forest" />
         </div>
@@ -475,7 +598,7 @@
         <span class="sticker s1">🧩</span>
         <span class="sticker s2">🐾</span>
         <h2>Roblox</h2>
-        <p>El comodín perfecto para matar el tiempo: mapas random, avatares y risas sin sentido.</p>
+        <p>que bonito</p>
         <div class="game-photo">
           <img class="zoomable" src="960dfe85-f2d6-4a95-af0b-fbe55043a28a.webp" alt="Roblox" />
         </div>
@@ -486,7 +609,7 @@
         <span class="sticker s1">🪲</span>
         <span class="sticker s2">🐈‍⬛</span>
         <h2>Hollow Knight</h2>
-        <p>Ese azul de cueva, los geos contados y volver a intentarlo hasta que sale.</p>
+        <p>me encantó</p>
         <div class="game-photo">
           <img class="zoomable" src="IMG_20261226_133224.jpg" alt="Hollow Knight" />
         </div>
@@ -495,39 +618,20 @@
 
     <div class="paw-divider">🐾 🐾 🐾</div>
 
-    <!-- Mejores momentos antes de las fotos -->
+    <!-- Cierre en lugar de las fotos -->
     <section class="sheet moments-intro">
       <div class="tape"></div>
       <span class="sticker s1">🐱</span>
+      <span class="sticker s2">🐾</span>
       <h2>Mejores momentos</h2>
       <p>los mejores momentos es cuando me la paso contigo</p>
-    </section>
-
-    <!-- Fotos -->
-    <section class="sheet">
-      <div class="tape"></div>
-      <div class="grid">
-        <article class="polaroid">
-          <img class="zoomable" src="d477fbe8-1c5f-4a4b-974b-36fab2b58018.jpeg" alt="Alicita" />
-          <strong>la del perrito</strong>
-        </article>
-        <article class="polaroid">
-          <img class="zoomable" src="7deced0e-0b85-426b-bf32-896c6975324a.png" alt="Gorro" />
-          <strong>con el gorro</strong>
-        </article>
-        <article class="polaroid">
-          <img class="zoomable" src="960dfe85-f2d6-4a95-af0b-fbe55043a28a.webp" alt="Niebla" />
-          <strong>modo niebla</strong>
-        </article>
-        <article class="polaroid">
-          <img class="zoomable" src="IMG_20261226_133243.jpg" alt="Sons of the Forest" />
-          <strong>mejor trio gg</strong>
-        </article>
-        <article class="polaroid">
-          <img class="zoomable" src="IMG_20261226_133224.jpg" alt="Hollow Knight" />
-          <strong>hallownest</strong>
-        </article>
-      </div>
+      <p class="closing-text">
+        Al final, más allá de las cuevas de Sons of the Forest, los duelos en Roblox o las horas
+        en Hollow Knight, los mejores momentos son cuando me la paso contigo. Gracias por hacer que
+        cualquier tarde valga la pena, por las risas que salen solas y por estar ahí incluso cuando
+        el día no acompaña. Ojalá este nuevo año te dé calma, salud y un montón de motivos para
+        seguir jugando y coincidiendo. Feliz cumple, Alicita.
+      </p>
     </section>
   </main>
 
@@ -538,12 +642,20 @@
 
   <script>
     (function () {
+      var cakeIntro = document.getElementById("cakeIntro");
       var btnConfeti = document.getElementById("btnConfeti");
       var btnCats = document.getElementById("btnCats");
       var confetti = document.getElementById("confetti");
       var lb = document.getElementById("lb");
       var lbImg = document.getElementById("lbImg");
       var lbClose = document.getElementById("lbClose");
+
+      function quitarPastel() {
+        if (!cakeIntro) return;
+        cakeIntro.classList.add("gone");
+        if (cakeIntro.parentNode) cakeIntro.parentNode.removeChild(cakeIntro);
+        cakeIntro = null;
+      }
 
       function lanzarConfeti(cantidad) {
         if (!confetti) return;
@@ -574,39 +686,4 @@
         for (var i = 0; i < cantidad; i++) {
           var s = document.createElement("span");
           var dur = (3.0 + Math.random() * 2.1).toFixed(2) + "s";
-          var delay = (Math.random() * 0.45).toFixed(2) + "s";
-          var durMs = (parseFloat(dur) + parseFloat(delay)) * 1000 + 350;
-          s.className = "cat-drop";
-          s.textContent = cats[i % cats.length];
-          s.style.left = (Math.random() * 100).toFixed(2) + "%";
-          s.style.animationDuration = dur;
-          s.style.animationDelay = delay;
-          confetti.appendChild(s);
-          (function (piece, ms) {
-            setTimeout(function () {
-              if (piece && piece.parentNode) piece.parentNode.removeChild(piece);
-            }, ms);
-          })(s, durMs);
-        }
-      }
-
-      if (btnConfeti) btnConfeti.addEventListener("click", function () { lanzarConfeti(36); });
-      if (btnCats) btnCats.addEventListener("click", function () { lanzarMichis(24); });
-
-      document.addEventListener("click", function (e) {
-        var img = e.target && e.target.closest ? e.target.closest("img.zoomable") : null;
-        if (img && lb && lbImg) {
-          lbImg.src = img.currentSrc || img.src;
-          lb.classList.add("open");
-        }
-      });
-
-      if (lbClose) lbClose.addEventListener("click", function () { lb.classList.remove("open"); });
-      if (lb) lb.addEventListener("click", function (e) { if (e.target === lb) lb.classList.remove("open"); });
-
-      lanzarConfeti(18);
-      lanzarMichis(8);
-    })();
-  </script>
-</body>
-</html>
+          var delay = (
