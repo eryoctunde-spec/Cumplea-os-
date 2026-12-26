@@ -19,13 +19,13 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: linear-gradient(180deg, #fff2f6 0%, var(--bg) 60%, #fdf8fb 100%);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.65;
       overflow-x: hidden;
     }
     header {
       max-width: 820px;
       margin: 0 auto;
-      padding: 48px 20px 28px;
+      padding: 48px 20px 20px;
       text-align: center;
     }
     h1 {
@@ -35,25 +35,47 @@
     }
     header p {
       margin: 0 auto 20px;
-      max-width: 560px;
+      max-width: 580px;
       color: var(--muted);
     }
     button.btn {
       border: 0;
       background: var(--accent);
       color: #fff;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(224, 90, 141, 0.25);
     }
+    .carta {
+      max-width: 760px;
+      margin: 18px auto 34px;
+      padding: 28px 26px;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(43, 35, 40, 0.07);
+      border-left: 5px solid var(--accent);
+    }
+    .carta h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+    .carta p {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .firma {
+      margin-top: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
     main {
       max-width: 920px;
       margin: 0 auto;
-      padding: 10px 18px 80px;
+      padding: 10px 18px 60px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 22px;
     }
     .polaroid {
@@ -61,9 +83,7 @@
       padding: 12px 12px 18px;
       border-radius: 14px;
       box-shadow: 0 10px 26px rgba(43, 35, 40, 0.08);
-      transition: transform 0.2s ease;
     }
-    .polaroid:hover { transform: translateY(-4px); }
     .polaroid img {
       width: 100%;
       aspect-ratio: 4 / 5;
@@ -75,9 +95,22 @@
     }
     .caption {
       margin-top: 12px;
-      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .note {
+      margin-top: 6px;
+      font-size: 0.92rem;
       color: var(--muted);
       text-align: center;
+    }
+    footer {
+      max-width: 760px;
+      margin: 0 auto 70px;
+      padding: 0 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
     .lightbox {
       position: fixed;
@@ -121,32 +154,48 @@
 
   <header>
     <h1>Feliz Cumpleaños, Alicita</h1>
-    <p>Un rincón simple para recordar tus momentos favoritos, sin descargas ni carpetas.</p>
+    <p>Un rincón hecho con cariño para guardar tus recuerdos, risas y momentos especiales.</p>
     <button class="btn" id="btnConfeti" type="button">Lanzar confeti</button>
   </header>
+
+  <section class="carta">
+    <h2>Para ti, Alicita</h2>
+    <p>Hoy celebramos un año más de tu vida y quería dejarte algo distinto: un álbum que puedas abrir cuando quieras, sin carpetas ni complicaciones.</p>
+    <p>Gracias por cada charla, por los momentos que se quedan grabados y por hacer que los días se sientan más ligeros. Que este nuevo ciclo te traiga tranquilidad, metas cumplidas y muchísimos motivos para sonreír.</p>
+    <div class="firma">Con mucho cariño.</div>
+  </section>
 
   <main>
     <article class="polaroid">
       <img class="zoomable" src="d477fbe8-1c5f-4a4b-974b-36fab2b58018.jpeg" alt="Recuerdo 1" />
       <div class="caption">Recuerdo 1</div>
+      <div class="note">Escribe aquí la historia o el detalle de esta foto.</div>
     </article>
     <article class="polaroid">
       <img class="zoomable" src="IMG_20261226_133224.jpg" alt="Recuerdo 2" />
       <div class="caption">Recuerdo 2</div>
+      <div class="note">Un momento que vale la pena volver a ver.</div>
     </article>
     <article class="polaroid">
       <img class="zoomable" src="IMG_20261226_133243.jpg" alt="Recuerdo 3" />
       <div class="caption">Recuerdo 3</div>
+      <div class="note">De esas partidas y tardes que no se olvidan.</div>
     </article>
     <article class="polaroid">
       <img class="zoomable" src="7deced0e-0b85-426b-bf32-896c6975324a.png" alt="Recuerdo 4" />
       <div class="caption">Recuerdo 4</div>
+      <div class="note">Otro pedacito de este álbum.</div>
     </article>
     <article class="polaroid">
       <img class="zoomable" src="960dfe85-f2d6-4a95-af0b-fbe55043a28a.webp" alt="Recuerdo 5" />
       <div class="caption">Recuerdo 5</div>
+      <div class="note">Cerrando la vuelta con lo mejor.</div>
     </article>
   </main>
+
+  <footer>
+    Toca cualquier foto para verla en grande y usa el botón de confeti cuando quieras celebrar.
+  </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <img id="lbImg" src="" alt="Vista ampliada" />
@@ -207,4 +256,4 @@
     })();
   </script>
 </body>
-</html>
+</html> 
