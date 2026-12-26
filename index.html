@@ -120,7 +120,6 @@
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
     }
 
-    /* Orejitas decorativas de gatito en la esquina superior */
     .sheet::before,
     .sheet::after {
       content: "";
@@ -162,18 +161,6 @@
     .cover {
       text-align: center;
       padding-block: clamp(32px, 6vw, 68px);
-    }
-    .cat-banner {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 143, 168, 0.14);
-      border: 1px dashed rgba(255, 209, 102, 0.55);
-      color: #ffe8a3;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      margin-bottom: 18px;
     }
     .cover h1 {
       font-size: clamp(2.2rem, 5.4vw, 3.4rem);
@@ -265,38 +252,18 @@
       cursor: zoom-in;
     }
 
-    .album-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 26px;
+    .moments-intro {
+      text-align: center;
+      padding-block: clamp(24px, 4vw, 38px);
     }
-    .album-top h2 {
-      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    .moments-intro h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.25rem);
       color: #ffd166;
+      margin-bottom: 10px;
     }
-
-    .filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .flt {
-      background: #17141a;
-      color: #c7c0b5;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 8px 15px;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .flt.active {
-      background: #ffd166;
-      color: #191516;
-      border-color: #ffd166;
-      font-weight: 800;
+    .moments-intro p {
+      color: #e3ddd4;
+      font-size: 1.12rem;
     }
 
     .grid {
@@ -308,7 +275,7 @@
       position: relative;
       background: #f4efe6;
       color: #1c191e;
-      padding: 12px 12px 20px;
+      padding: 12px 12px 16px;
       border-radius: 10px;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
       cursor: zoom-in;
@@ -325,7 +292,6 @@
       padding: 2px 7px;
       font-size: 0.82rem;
     }
-    .polaroid.hidden { display: none; }
     .polaroid:nth-child(odd) { transform: rotate(-1deg); }
     .polaroid:nth-child(even) { transform: rotate(1deg); }
     .polaroid:hover { transform: rotate(0deg) translateY(-5px); }
@@ -341,12 +307,7 @@
       display: block;
       margin-top: 12px;
       font-size: 1rem;
-    }
-    .polaroid small {
-      color: #544d59;
-      font-size: 0.86rem;
-      display: block;
-      margin-top: 3px;
+      text-align: center;
     }
 
     .lightbox {
@@ -408,7 +369,6 @@
       <span class="sticker s1">🐱</span>
       <span class="sticker s2">🐾</span>
       <span class="sticker s3">🧶</span>
-      <div class="cat-banner">🐾 edición gatuna especial · una sola página</div>
       <h1>Feliz cumple, Alicita</h1>
       <p>
         Te quiero un montón. Gracias por estar siempre ahí, por aguantar mis días raros y por
@@ -517,7 +477,7 @@
         <h2>Roblox</h2>
         <p>El comodín perfecto para matar el tiempo: mapas random, avatares y risas sin sentido.</p>
         <div class="game-photo">
-          <img class="zoomable" src="7333e089-0316-498d-88ba-dcbfe6f9d33.png" alt="Roblox" />
+          <img class="zoomable" src="960dfe85-f2d6-4a95-af0b-fbe55043a28a.webp" alt="Roblox" />
         </div>
       </section>
 
@@ -535,45 +495,37 @@
 
     <div class="paw-divider">🐾 🐾 🐾</div>
 
-    <!-- Mejores momentos -->
-    <section class="sheet">
+    <!-- Mejores momentos antes de las fotos -->
+    <section class="sheet moments-intro">
       <div class="tape"></div>
       <span class="sticker s1">🐱</span>
-      <div class="album-top">
-        <h2>Mejores momentos</h2>
-        <div class="filters">
-          <button class="flt active" data-f="all" type="button">todo</button>
-          <button class="flt" data-f="fotos" type="button">fotos</button>
-          <button class="flt" data-f="roblox" type="button">roblox</button>
-          <button class="flt" data-f="juegos" type="button">juegos</button>
-        </div>
-      </div>
+      <h2>Mejores momentos</h2>
+      <p>los mejores momentos es cuando me la paso contigo</p>
+    </section>
 
+    <!-- Fotos -->
+    <section class="sheet">
+      <div class="tape"></div>
       <div class="grid">
-        <article class="polaroid" data-cat="fotos">
+        <article class="polaroid">
           <img class="zoomable" src="d477fbe8-1c5f-4a4b-974b-36fab2b58018.jpeg" alt="Alicita" />
           <strong>la del perrito</strong>
-          <small>clásico que no falla</small>
         </article>
-        <article class="polaroid" data-cat="fotos">
+        <article class="polaroid">
           <img class="zoomable" src="7deced0e-0b85-426b-bf32-896c6975324a.png" alt="Gorro" />
           <strong>con el gorro</strong>
-          <small>buenísima toma</small>
         </article>
-        <article class="polaroid" data-cat="roblox">
+        <article class="polaroid">
           <img class="zoomable" src="960dfe85-f2d6-4a95-af0b-fbe55043a28a.webp" alt="Niebla" />
           <strong>modo niebla</strong>
-          <small>siempre sumando</small>
         </article>
-        <article class="polaroid" data-cat="juegos">
+        <article class="polaroid">
           <img class="zoomable" src="IMG_20261226_133243.jpg" alt="Sons of the Forest" />
           <strong>mejor trio gg</strong>
-          <small>en la cueva</small>
         </article>
-        <article class="polaroid" data-cat="juegos">
+        <article class="polaroid">
           <img class="zoomable" src="IMG_20261226_133224.jpg" alt="Hollow Knight" />
           <strong>hallownest</strong>
-          <small>67 geo y aguante</small>
         </article>
       </div>
     </section>
@@ -641,12 +593,20 @@
       if (btnConfeti) btnConfeti.addEventListener("click", function () { lanzarConfeti(36); });
       if (btnCats) btnCats.addEventListener("click", function () { lanzarMichis(24); });
 
-      var filters = Array.prototype.slice.call(document.querySelectorAll(".flt"));
-      var cards = Array.prototype.slice.call(document.querySelectorAll(".polaroid"));
-      filters.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var f = btn.getAttribute("data-f");
-          filters.forEach(function (b) { b.classList.toggle("active", b === btn); });
-          cards.forEach(function (card) {
-            var cat = card.getAttribute("data-cat");
-            card.classList.toggle("hidden", f !== "all" && cat !== f
+      document.addEventListener("click", function (e) {
+        var img = e.target && e.target.closest ? e.target.closest("img.zoomable") : null;
+        if (img && lb && lbImg) {
+          lbImg.src = img.currentSrc || img.src;
+          lb.classList.add("open");
+        }
+      });
+
+      if (lbClose) lbClose.addEventListener("click", function () { lb.classList.remove("open"); });
+      if (lb) lb.addEventListener("click", function (e) { if (e.target === lb) lb.classList.remove("open"); });
+
+      lanzarConfeti(18);
+      lanzarMichis(8);
+    })();
+  </script>
+</body>
+</html>
